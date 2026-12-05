@@ -58,3 +58,23 @@ test('fixed articulation velocities use final COM geometry after off-center impa
   }finally{world.free();}
  }
 });
+
+test('a revolute articulation exposes COM velocity tangent to its current hinge',()=>{
+ for(const hz of [60,240])for(const units of [1,100]){
+  const world=new R.World({x:9.81*units,y:0,z:0});
+  try{
+   world.timestep=1/hz;world.lengthUnit=units;
+   const root=world.createRigidBody(R.RigidBodyDesc.fixed());
+   const link=world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(0,-units,0).setCanSleep(false));
+   world.createCollider(R.ColliderDesc.ball(.1*units).setTranslation(.07*units,0,0).setMass(2),link);
+   world.createMultibodyJoint(R.JointData.revolute({x:0,y:0,z:0},{x:0,y:units,z:0},{x:0,y:0,z:1}),root,link,true);
+   let spin=0;
+   for(let step=0;step<hz/2;step++){
+    world.step();const c=link.worldCom(),v=link.linvel(),w=link.angvel();
+    expect(Math.hypot(v.x-w.y*c.z+w.z*c.y,v.y-w.z*c.x+w.x*c.z,v.z-w.x*c.y+w.y*c.x)/units).toBeLessThan(3e-5);
+    spin=Math.max(spin,Math.hypot(w.x,w.y,w.z));
+   }
+   expect(spin).toBeGreaterThan(.1);
+  }finally{world.free();}
+ }
+});
