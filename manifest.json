@@ -1,0 +1,23 @@
+{
+  "contract": 2,
+  "identity": {
+    "name": "@absolutejs/rapier3d",
+    "category": "physics",
+    "tagline": "Simulate rigid bodies and inspect contact and solver results",
+    "description": "Rapier 3D with matched free-body rotation, corrected contact witnesses and solver diagnostics",
+    "docsUrl": "https://github.com/absolutejs/rapier3d"
+  },
+  "discovery": {
+    "intents": ["simulate rigid bodies and inspect contact and solver results"],
+    "keywords": ["physics", "rapier3d"]
+  },
+  "integration": {
+    "mode": "code-first",
+    "description": "Import @absolutejs/rapier3d in application code. Additional entry points include ./build-info."
+  },
+  "settings": {
+    "type": "object",
+    "properties": {}
+  },
+  "wiring": []
+}

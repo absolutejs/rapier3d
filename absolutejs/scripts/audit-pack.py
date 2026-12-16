@@ -33,6 +33,9 @@ with tarfile.open(archive) as tar:
     assert all(m.isfile() or m.isdir() for m in members),'Links and special entries are forbidden'
     files={m.name:m for m in members if m.isfile()}
     allowed={'package/package.json','package/LICENSE','package/absolutejs/README.md','package/README.md'}|{'package/dist/'+n for n in expected}
+    for name in ('manifest.json','manifest.mjs','manifest.d.mts'):
+        allowed.add('package/'+name)
+        assert tar.extractfile(files['package/'+name]).read()==(root/name).read_bytes(),name
     assert set(files)==allowed,{'unexpected':sorted(set(files)-allowed),'missing':sorted(allowed-set(files))}
     for name,data in expected.items():
         assert tar.extractfile(files['package/dist/'+name]).read()==data,name

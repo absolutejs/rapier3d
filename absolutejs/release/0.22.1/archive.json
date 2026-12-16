@@ -1,0 +1,28 @@
+{
+  "auditScope": "release",
+  "name": "@absolutejs/rapier3d",
+  "version": "0.22.1",
+  "distributionFiles": 53,
+  "tarballSha256": "1556cd28947cad2e49913efed85d2c8c8c7479168bee8f2b22d07d0060d268c7",
+  "shasum": "8ac2849d0e70b64b61f373347d5f352e0a4d7a88",
+  "integrity": "sha512-cVSf8IyakgIm2WEfP5iD+l0Hd4iCcYxVKZuNdVPgG/8+4iaOgQeL208N9oeyE5sYarR0/CYs7RlLv3WVl5DMXg==",
+  "embeddedNativeVerified": true,
+  "allDistributionBytesVerified": true,
+  "provenance": {
+    "schemaVersion": 1,
+    "scope": "package",
+    "packageName": "@absolutejs/rapier3d",
+    "packageVersion": "0.22.1",
+    "qualifiedKernelRelease": "0.22.0",
+    "upstream": "b716d375efc0201003f0cd9ef7168eee0b62c177",
+    "engine": "0.36.0",
+    "collisionLibraryVersion": "0.31.1",
+    "collisionSource": "git+https://github.com/absolutejs/parry?rev=83770355d2feb82234f19d89649f6c4d3a1de628#83770355d2feb82234f19d89649f6c4d3a1de628",
+    "convexExportPrecision": "float64",
+    "bindings": "0.21.0",
+    "bindgen": "0.2.129",
+    "wasmSha256": "41035f4d7c6a119c185f42d1fd165477200d40d45231fb0eead10681f0c09cc5",
+    "wasmBytes": 3424813,
+    "solverChanges": true
+  }
+}

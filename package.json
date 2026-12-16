@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/rapier3d",
-  "version": "0.22.0",
+  "version": "0.22.1",
   "description": "Rapier 3D with matched free-body rotation, corrected contact witnesses and solver diagnostics",
   "type": "module",
   "license": "Apache-2.0",
@@ -11,7 +11,10 @@
   "files": [
     "dist",
     "LICENSE",
-    "absolutejs/README.md"
+    "absolutejs/README.md",
+    "manifest.json",
+    "manifest.mjs",
+    "manifest.d.mts"
   ],
   "exports": {
     ".": {
@@ -21,7 +24,13 @@
     "./build-info": {
       "types": "./dist/types/build-info.d.ts",
       "import": "./dist/build-info.mjs"
-    }
+    },
+    "./manifest": {
+      "types": "./manifest.d.mts",
+      "import": "./manifest.mjs",
+      "default": "./manifest.mjs"
+    },
+    "./manifest.json": "./manifest.json"
   },
   "module": "./dist/rapier.mjs",
   "types": "./dist/types/rapier.d.ts",
@@ -35,5 +44,8 @@
     "@types/bun": "1.4.2",
     "playwright": "1.61.1",
     "typescript": "5.9.3"
+  },
+  "absolutejs": {
+    "manifestContract": 2
   }
 }
